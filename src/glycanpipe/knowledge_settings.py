@@ -94,7 +94,7 @@ row("S9", "Ions and cofactors", "Divalent ion present/absent as a controlled pai
 
 # ------------------------------------------------------------------ S10 attribution, S11 controls
 row("S10", "In-silico alanine scan", "Mutate each pocket residue to Ala, re-minimise, re-score; rank by change", "Residue scanning (Schrodinger)", "Follow with experimental mutants for the top 3", "Removing a side chain tests what it contributed, within the model's blind spots", "METHOD-CONVENTION")
-row("S11", "Negative controls", "Mirror-image (enantiomer) glycans and scrambled-linkage glycans; they should score worse", "-", "Always", "A method that likes both a sugar and its mirror image is not seeing chirality", "OURS")
+row("S11", "Negative controls", "Mirror-image (enantiomer) glycans and scrambled-linkage glycans; they should score worse", "-", "Always", "If a score cannot separate a sugar from its mirror image, rankings of stereoisomers are unreliable (our own run of this control was inconclusive: equal means can also be noise)", "OURS")
 row("S11", "Size bias", "Report rank correlation of score vs heavy-atom count and a size-normalised rank (score / heavy atoms)", "-", "Always for empirical scores", "Empirical scores add up per-atom contacts, so bigger ligands score better for free", "OURS (measured: results/size_bias.json)")
 row("S12", "Experimental hand-off", "Short list of 8-12 glycans: top by consensus, a size-matched mid-rank group, and the negative controls; SPR or BLI first", "-", "Add glycan-array screening for broad specificity", "A short list that includes the model's predicted failures is what lets an experiment judge the model", "OURS")
 

@@ -74,8 +74,8 @@ def puzzle():
     n = len(g)
     return (f"<p>At the Lys/Arg patch, {len(an)} of the {n} docked glycans carry a net negative charge. Rank 1 = best of {n}. The two scorers disagree like this for the anionic glycans (best charge-aware first):</p>"
             f"<table><tr><th>glycan</th><th>net charge</th><th>rank, charge-blind docking</th><th>rank, charge-aware toy MM</th></tr>{rows}</table>"
-            f"<p>Mean rank shift by net charge (positive = climbs under charge-aware scoring): {json.dumps({str(k): v for k, v in g.groupby('net_charge').rank_shift.mean().round(1).to_dict().items()})}. "
-            f"<p><b>Our own guess was partly wrong.</b> Top 3 by charge-blind docking: {', '.join(g.nsmallest(3, 'score').name.str[:30])}. Top 3 by charge-aware: {', '.join(g.nsmallest(3, 'toy_mm_kJmol').name.str[:30])}. At the top the two agree (a sulfate's oxygens count as hydrogen-bond acceptors beside Lys/Arg donors, so even a charge-blind score finds them); they disagree on the rest (rank correlation {bias.get('kr_patch', {}).get('spearman_dock_vs_toymm', float('nan')):.2f}).</p>"
+            f"<p>Mean rank shift by net charge (positive = climbs under charge-aware scoring), with n glycans in each charge group: {', '.join(f'charge {k}: shift {m:+.1f} (n={c})' for k, m, c in ((k, g[g.net_charge == k].rank_shift.mean(), int((g.net_charge == k).sum())) for k in sorted(g.net_charge.unique())))}. <b>Every charged group has single-digit n (and 29 of {n} are neutral), so read these as anecdotes, not trends.</b></p>"
+            f"<p><b>Our own guess was partly wrong.</b> Top 3 by charge-blind docking: {', '.join(g.nsmallest(3, 'score').name.str[:30])}. Top 3 by charge-aware: {', '.join(g.nsmallest(3, 'toy_mm_kJmol').name.str[:30])}. The names at the top come from one docking seed and sit within seed noise (about 0.85 score units), so they are not distinguishable from their neighbours. A plausible reason the charge-blind score still likes sulfates: their oxygens count as hydrogen-bond acceptors beside Lys/Arg donors. The rankings correlate only weakly overall (rank correlation {bias.get('kr_patch', {}).get('spearman_dock_vs_toymm', float('nan')):.2f}; {bias.get('kr_patch', {}).get('partial_spearman_dock_vs_toymm_given_heavy_atoms', float('nan')):.2f} after controlling for size).</p>"
             "<p><b>Caution:</b> the toy rescoring has no water, so it over-rewards charge; the truth lies between the two and only an experiment can say where.</p>")
 
 
@@ -84,19 +84,22 @@ def top_table(site):
     if d is None:
         return ""
     d = d[d.status == "ok"].sort_values("score").head(10)
-    return "<table><tr><th>#</th><th>glycan</th><th>score</th><th>heavy atoms</th></tr>" + "".join(
-        f"<tr><td>{i+1}</td><td>{r['name'][:60]}</td><td>{r.score:.2f}</td><td>{int(r.heavy)}</td></tr>" for i, (_, r) in enumerate(d.iterrows())) + "</table>"
+    noise = seedr["mean_range_across_seeds"] if seedr else 0.85
+    best = d.score.iloc[0]
+    rows = "".join(f"<tr><td>{i+1}</td><td>{r['name'][:60]}</td><td>{r.score:.2f}</td><td>{int(r.heavy)}</td><td>{'not distinguishable' if r.score - best < noise else 'lower tier'}</td></tr>" for i, (_, r) in enumerate(d.iterrows()))
+    return (f"<table><tr><th>#</th><th>glycan</th><th>score</th><th>heavy atoms</th><th>vs #1</th></tr>{rows}</table>"
+            f"<p class='mut'>One seed; the mean score range across seeds is {noise:.2f}, so rows marked 'not distinguishable' are within seed noise of #1. Read this as a tier, not a ranking.</p>")
 
 
 def controls_html():
     out = []
     if msum:
-        out.append(f"<p><b>Mirror-image control</b> (TOY engine; {msum['n_glycans']} chiral glycans of at most 36 heavy atoms, 3 docking seeds each): mean (mirror minus natural) score = {msum['mean_delta']:+.2f}, 95% bootstrap CI {msum['ci95_mean_delta'][0]:+.2f} to {msum['ci95_mean_delta'][1]:+.2f}; {msum['n_mirror_better']} of {msum['n_glycans']} mirrors scored better (negative = better); Wilcoxon p = {msum['wilcoxon_p']}. Natural-vs-natural reference with no chirality change: mean {msum['null_mean_delta_natural_vs_natural']:+.2f}, CI {msum['null_ci95'][0]:+.2f} to {msum['null_ci95'][1]:+.2f}. <b>{msum['verdict']}.</b> See [[mirror_control]].</p>")
+        out.append(f"<p><b>Mirror-image control</b> (TOY engine; {msum['n_glycans']} chiral glycans of at most 36 heavy atoms, 3 docking seeds each): mean (mirror minus natural) score = {msum['mean_delta']:+.2f}, 95% bootstrap CI {msum['ci95_mean_delta'][0]:+.2f} to {msum['ci95_mean_delta'][1]:+.2f}; {msum['n_mirror_better']} of {msum['n_glycans']} mirrors scored better (negative = better); Wilcoxon p = {msum['wilcoxon_p']}. Natural-vs-natural reference with no chirality change: mean {msum['null_mean_delta_natural_vs_natural']:+.2f}, CI {msum['null_ci95'][0]:+.2f} to {msum['null_ci95'][1]:+.2f}. <b>{msum['verdict']}.</b> The reference is <b>not variance-matched</b> (seed 0 against the mean of two other seeds; the mirror comparison is three seeds against three) and its mean of {msum['null_mean_delta_natural_vs_natural']:+.2f} may be an offset, so the honest reading is: no detectable difference at this noise level. Equal means do not show the score is blind to handedness; they are also what noise gives. See [[mirror_control]].</p>")
     if seedr:
         out.append(f"<p><b>Seed repeatability</b> (TOY engine; n={seedr['n']} glycans, {len(seedr['seeds'])} seeds): mean pairwise Spearman {seedr['mean_pairwise_spearman']:.2f} (95% CI {seedr['ci95_mean_pairwise_spearman'][0]:.2f} to {seedr['ci95_mean_pairwise_spearman'][1]:.2f}); mean per-glycan score range across seeds {seedr['mean_range_across_seeds']:.2f}; {seedr['n_positive_scores']} of {seedr['n_scores']} best-pose scores were positive. A single-seed top score within about that range of the next is not a ranking. See [[exhaustiveness]].</p>")
     if bias:
         for s, b in bias.items():
-            out.append(f"<p><b>{s.replace('_', ' ')}.</b> n={b['n']}; Spearman(docking score, charge-aware score) = {b['spearman_dock_vs_toymm']:.2f}; Spearman(score, heavy atoms) = {b['spearman_dockscore_vs_heavy_atoms']:.2f} (95% bootstrap CI {b['ci95_dockscore_vs_heavy'][0]:.2f} to {b['ci95_dockscore_vs_heavy'][1]:.2f}; docking vs charge-aware CI {b['ci95_dock_vs_toymm'][0]:.2f} to {b['ci95_dock_vs_toymm'][1]:.2f}; TOY engine; the two sites share the same glycans, p-values uncorrected) (lower score = better, so a positive value means bigger glycans score worse: [[size_bias]]).</p>")
+            out.append(f"<p><b>{s.replace('_', ' ')}.</b> n={b['n']}; Spearman(docking score, charge-aware score) = {b['spearman_dock_vs_toymm']:.2f}; Spearman(score, heavy atoms) = {b['spearman_dockscore_vs_heavy_atoms']:.2f} (95% bootstrap CI {b['ci95_dockscore_vs_heavy'][0]:.2f} to {b['ci95_dockscore_vs_heavy'][1]:.2f}; docking vs charge-aware CI {b['ci95_dock_vs_toymm'][0]:.2f} to {b['ci95_dock_vs_toymm'][1]:.2f}; TOY engine; the two sites share the same glycans, no p-values reported) (lower score = better, so a positive value means bigger glycans score worse: [[size_bias]]). Controlling for size, the two scorers still agree: partial Spearman {b['partial_spearman_dock_vs_toymm_given_heavy_atoms']:.2f} (CI {b['ci95_partial_spearman'][0]:.2f} to {b['ci95_partial_spearman'][1]:.2f}). Glycans per net-charge group: {b['n_by_net_charge']} (single-digit n except the neutral group).</p>")
     if cof is not None:
         from scipy.stats import spearmanr
         out.append(f"<p><b>Competitor swap</b> (competitor: {cof.competitor.iloc[0]}; n={len(cof)}): rank correlation empty vs pre-bound site = {spearmanr(cof.rank_before, cof.rank_after)[0]:.2f}. Biggest risers: {', '.join(cof.sort_values('rank_change', ascending=False).head(3).name.str[:28])}. See [[cofactor_swap]].</p>")
@@ -136,19 +139,20 @@ header{padding:28px 18px 8px;max-width:1000px;margin:auto}h1{font-size:1.7rem;ma
 main{max-width:1000px;margin:auto;padding:0 18px 80px}.mut{color:var(--mut);font-size:.9rem}
 nav{position:sticky;top:0;background:#0f1419ee;padding:8px 18px;border-bottom:1px solid var(--line);z-index:5;overflow-x:auto;white-space:nowrap}nav a{color:var(--mut);margin-right:14px;text-decoration:none;font-size:.9rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
-details.card summary{cursor:pointer;font-weight:600}a.t{color:var(--ac);border-bottom:1px dotted var(--ac);text-decoration:none;cursor:help}a.ref{color:#7aa2f7;text-decoration:none;font-size:.85em}
+details.card summary{cursor:pointer;font-weight:600}a.t{color:var(--ac);border-bottom:1px dotted var(--ac);text-decoration:none;cursor:pointer;padding:3px 1px}a.ref{color:#7aa2f7;text-decoration:none;font-size:.85em}
 .tabs button{background:var(--card);color:var(--fg);border:1px solid var(--line);padding:7px 14px;border-radius:20px;margin:2px 6px 2px 0;cursor:pointer}.tabs button.on{background:var(--ac);color:#04251a}
-table{width:100%;border-collapse:collapse;font-size:.85rem;display:block;overflow-x:auto}td,th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+table{width:100%;border-collapse:collapse;font-size:.85rem}.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0}.tw table{min-width:520px}td,th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
 .big{font-size:2rem;font-weight:700;color:var(--ac)}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 img{max-width:100%;border-radius:8px;background:#fff}.warn{border-color:var(--warn)}.ai{border-left:3px solid #8b7cf6;padding-left:10px}
 .badge{font-size:.72rem;border:1px solid var(--line);border-radius:10px;padding:1px 8px;color:var(--mut);margin-left:6px}
 #pop{position:fixed;left:0;right:0;bottom:0;max-height:55vh;overflow:auto;background:#1c2634;border-top:2px solid var(--ac);padding:14px 18px;display:none;z-index:9}
-#pop .x{float:right;cursor:pointer;color:var(--mut)}input,select{background:#0f1419;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px;font:inherit}input[type=range]{width:100%}
-figure{margin:8px 0}@media(max-width:600px){h1{font-size:1.35rem}}"""
+#pop .x{float:right;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;min-height:44px;min-width:44px;padding:8px 14px;font:inherit;cursor:pointer}#pop .x:focus-visible,a.t:focus-visible,summary:focus-visible,.tabs button:focus-visible{outline:2px solid var(--warn);outline-offset:2px}input,select{background:#0f1419;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px;font:inherit}input[type=range]{width:100%}
+figure{margin:8px 0}p{max-width:68ch}nav::after{content:"";position:sticky;right:0;display:inline-block;width:28px;height:1em;background:linear-gradient(90deg,transparent,#0f1419)}
+@media(max-width:600px){h1{font-size:1.35rem}nav a{display:inline-block;padding:10px 6px;margin-right:6px}.tabs button{min-height:44px;padding:10px 16px}details.card summary{padding:8px 0;min-height:44px}.row{grid-template-columns:1fr}header,main{padding-left:12px;padding-right:12px}}"""
 JS = r"""const TERMS=__TERMS__,SET=__SET__,METAD=__METAD__;const $=s=>document.querySelector(s);
 function show(v){document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);document.querySelectorAll('.tabs button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));}
 document.querySelectorAll('.tabs button[data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));show('generalist');
-document.addEventListener('click',e=>{const a=e.target.closest('a.t');if(a){e.preventDefault();const k=a.dataset.t;const p=$('#pop');p.innerHTML='<span class=x onclick="this.parentNode.style.display=\'none\'">close x</span><h3>'+TERMS[k][0]+'</h3><p>'+TERMS[k][1]+'</p>';p.style.display='block';}});
+document.addEventListener('click',e=>{const a=e.target.closest('a.t');if(a){e.preventDefault();const k=a.dataset.t;const p=$('#pop');p.innerHTML='<button type=button class=x aria-label="Close definition" onclick="this.parentNode.style.display=\'none\'">Close</button><h3>'+TERMS[k][0]+'</h3><p>'+TERMS[k][1]+'</p>';p.style.display='block';}});
 function renderSet(){const st=$('#sst').value,q=$('#sq').value.toLowerCase();const rows=SET.filter(r=>(st==='all'||r.stage.startsWith(st))&&JSON.stringify(r).toLowerCase().includes(q));
 $('#sout').innerHTML='<p class=mut>'+rows.length+' of '+SET.length+' settings</p>'+rows.map(r=>'<details class=card><summary>'+r.stage+' &middot; '+r.parameter+' <span class=badge>'+r.basis.split(' ')[0]+'</span></summary><p><b>Open default:</b> '+r.open_default+'</p><p><b>Commercial equivalent:</b> '+r.commercial+'</p><p><b>Change it when:</b> '+r.when_to_change+'</p><p><b>Why:</b> '+r.why+'</p><p class=mut>Basis: '+r.basis+(r.src?' ('+r.src+')':'')+'</p></details>').join('');}
 const stages=[...new Set(SET.map(r=>r.stage.replace(/b$/,'')))];$('#sst').innerHTML='<option value=all>all stages</option>'+stages.map(s=>'<option>'+s+'</option>').join('');$('#sst').onchange=renderSet;$('#sq').oninput=renderSet;renderSet();
@@ -173,7 +177,7 @@ page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <div class="card">{views_html}</div>
 <div class="row">{cards}</div>
 <h2 id="guess">Guess first</h2><div class="card warn">{PUZ}<p><b>Your guess:</b> a score with no charge term: will it still put the sulfated sugars first at a basic patch? Where would you expect the two scorers to disagree most?</p>
-<details><summary>Reveal what we measured</summary>{link(puzzle())}<p>Compare the ranks above, and the figure below.</p>{FIG("B_rank_shift.png", "Rank by charge-blind docking vs rank by charge-aware toy MM (each dot is a glycan; colour = net charge)")}</details></div>
+<details><summary>Reveal what we measured</summary>{link(puzzle())}<p>Compare the ranks above, and the figure below.</p>{FIG("B_rank_shift.png", "Rank by charge-blind docking vs rank by charge-aware toy MM (each dot is a glycan; colour = net charge; one seed, TOY engine; charged groups hold 1 to 9 glycans)")}</details></div>
 <div class="card warn">{link("<p><b>Second puzzle: does Zika E bind heparin at all?</b> Published studies disagree. Guess which side your intuition takes, then open.</p><details><summary>Reveal</summary><p>One study measured tight binding to heparin [kim2017]; another found no direct interaction and no role for cell-surface heparan sulfate [tan2017]; a third saw heparin promote replication [kim2019]. Same protein, opposite conclusions: assay format, heparin source, cell type and E construct differ. Computation cannot arbitrate: see [[heparin_debate]] and [[experiment_handoff]].</p></details>")}</div>
 
 <h2 id="stages">The pipeline, stage by stage</h2><p class="mut">Each stage opens: input, output, how it is typically done, the best current practice, what is new, and what we actually ran (badges: ran / partly / documented). {link("Words you will meet: [[anomer]], [[snapshot|snapshots]], [[diffdock]], [[alanine_scan|alanine scans]], [[replica|replicates]].")}</p>{stage_html}
@@ -189,7 +193,7 @@ page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <details class="card" open><summary>Top 10 by docking score: hinge pocket</summary>{top_table("hinge_pocket")}<p class="mut">TOY engine, rigid conformers, seed 0, 64 restarts. Lower = better. A hypothesis list, not binding data.</p></details>
 <details class="card"><summary>Top 10 by docking score: charge-cluster (Lys/Arg) site</summary>{top_table("kr_patch")}</details>
 <div class="card">{controls_html()}</div>
-{FIG("C_size_bias.png", "Docking score against ligand size (lower score = better)")}{FIG("E_cofactor_swap.png", "Competitor swap: rank in the empty site vs with a glycan pre-bound")}
+{FIG("C_size_bias.png", "Docking score against ligand size (lower score = better)")}{FIG("E_cofactor_swap.png", "Competitor swap: rank in the empty site vs with a glycan pre-bound (one seed; individual moves are within seed noise)")}
 
 <h2>Analyses nobody asked for</h2>
 <details class="card"><summary>Does the sulfated subset behave differently from the rest?</summary><p>See the mean rank shift by net charge in the Guess-first card: charge is the one property along which the two scorers should disagree, and our toy MM is deliberately solvent-free, so the size of the disagreement is an upper bound.</p></details>
@@ -202,6 +206,40 @@ page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <h2 id="refs">References and how each was read</h2><p class="mut">ABSTRACT = abstract read; EXISTS = PubMed returned the PMID; NOT READ = cited from memory. Exactly one paper (trott2010) was read in full text; the rest are as tagged. A resolving identifier is not a verified citation.</p>{ref_html}
 </main><div id="pop"></div><script>{JS.replace('__TERMS__', json.dumps({k: [t, link(b)] for k, (t, b) in T.items()})).replace('__SET__', SET_JSON).replace('__METAD__', json.dumps(metad_json))}</script></body></html>"""
 page = link(page) if "[[" in page else page
+
+
+def _balanced(t):
+    return all(t.count(f"<{x}") == t.count(f"</{x}>") for x in ("a", "b", "i", "span", "em", "code"))
+
+
+def _split_para(m):
+    """Break a long <p> into short blocks at sentence ends (phone readability); never inside an open tag."""
+    attrs, inner = m.group(1) or "", m.group(2)
+    if len(re.sub(r"<[^>]+>", "", inner)) <= 420:
+        return m.group(0)
+    sents, cur = [], ""
+    for piece in re.split(r"(?<=[a-z0-9\)\]>][.;]) (?=[A-Z<])", inner):
+        cur += (" " if cur else "") + piece
+        if _balanced(cur):
+            sents.append(cur); cur = ""
+    if cur:
+        sents.append(cur)
+    blocks, cur = [], ""
+    for sn in sents:
+        if cur and len(re.sub(r"<[^>]+>", "", cur + sn)) > 330:
+            blocks.append(cur); cur = sn
+        else:
+            cur = (cur + " " + sn) if cur else sn
+    if cur:
+        blocks.append(cur)
+    return "".join(f"<p{attrs}>{b}</p>" for b in blocks)
+
+
+_head, _sep, _tail = page.partition("<script>")
+_head = re.sub(r"<p( [^>]*)?>(.*?)</p>", _split_para, _head, flags=re.S)
+_head = re.sub(r"(<table>.*?</table>)", r"<div class='tw' tabindex='0' role='region' aria-label='table, scrolls sideways'>\1</div>", _head, flags=re.S)
+_tail = re.sub(r"(<table>.*?</table>)", r"<div class='tw'>\1</div>", _tail, flags=re.S)
+page = _head + _sep + _tail
 (HERE / "index.html").write_text(page, encoding="utf-8")
 
 # ------------------------------------------------------------------ crawler

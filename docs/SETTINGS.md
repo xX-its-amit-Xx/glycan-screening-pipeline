@@ -1,6 +1,6 @@
 # Recommended settings, stage by stage
 
-The main deliverable. Each row: the **open-source default this repo recommends**, the **commercial equivalent** (named only; no commercial output, code or key is shipped), **when to change it**, **why** (the mechanism), and the **basis** with a pointer into docs/LITERATURE.md.
+An annotated starting list, not verified guidance (58 of 60 rows are unverified; see the basis column). Each row: the **open-source default this repo recommends**, the **commercial equivalent** (named only; no commercial output, code or key is shipped), **when to change it**, **why** (the mechanism), and the **basis** with a pointer into docs/LITERATURE.md.
 
 **How far to trust a row (the `basis` column):** `PUBLISHED-ABSTRACT` = a statement in an abstract read in this build. `METHOD-CONVENTION` = widely taught practice; the primary source was NOT read here. `SOFTWARE-DOC` = what a program's documentation says, from memory, not re-read. `OURS-STARTING-POINT` = a number with NO source a reader could check (the builder's starting value; calibrate it). An empty `src` cell means no source is cited. The `verified` column is `abstract only` for 2 rows and `no` for the other 58. The `commercial` column is the builder's recollection of public documentation, unverified. `OURS` = our starting value; calibrate on your own controls. **Nothing in this table was read in full text from a paper**; see LITERATURE.md for each source's read tag.
 
@@ -445,14 +445,14 @@ The main deliverable. Each row: the **open-source default this repo recommends**
 - **Open default:** Mirror-image (enantiomer) glycans and scrambled-linkage glycans; they should score worse
 - **Commercial equivalent:** -
 - **Change it when:** Always
-- **Why:** A method that likes both a sugar and its mirror image is not seeing chirality
+- **Why:** If a score cannot separate a sugar from its mirror image, rankings of stereoisomers are unreliable (our own run of this control was inconclusive: equal means can also be noise)
 - **Basis:** OURS (no source cited); **verified:** no
 
 ### Size bias
 - **Open default:** Report rank correlation of score vs heavy-atom count and a size-normalised rank (score / heavy atoms)
 - **Commercial equivalent:** -
 - **Change it when:** Always for empirical scores
-- **Why:** Empirical scores sum per-atom contacts, so size can confound a ranking. MEASURED HERE (toy engine, results/size_bias.json): at the hinge pocket bigger glycans score WORSE (Spearman +0.67, 95% CI 0.40 to 0.85, between score and heavy atoms; lower score = better); at the Lys/Arg site it is +0.23 and its 95% CI includes 0. The direction depends on the site, so always report it per site
+- **Why:** Empirical scores sum per-atom contacts, so size can confound a ranking. MEASURED HERE (toy engine, results/size_bias.json): at the hinge pocket bigger glycans score WORSE (Spearman +0.70, 95% CI 0.44 to 0.86, between score and heavy atoms; lower score = better); at the Lys/Arg site it is +0.21 and its 95% CI includes 0. The direction depends on the site, so always report it per site
 - **Basis:** OURS (measured: results/size_bias.json) (no source cited); **verified:** no
 
 

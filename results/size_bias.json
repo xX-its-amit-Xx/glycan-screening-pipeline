@@ -15,7 +15,6 @@
    0.834
   ],
   "spearman_dock_vs_toymm": 0.801,
-  "p": 6.446949701733823e-11,
   "spearman_dockscore_vs_heavy_atoms": 0.699,
   "spearman_toymm_vs_heavy_atoms": 0.636,
   "mean_rank_shift_by_net_charge": {
@@ -31,7 +30,13 @@
    "-3": 3,
    "-2": 2,
    "-4": 1
-  }
+  },
+  "partial_spearman_dock_vs_toymm_given_heavy_atoms": 0.646,
+  "ci95_partial_spearman": [
+   0.411,
+   0.828
+  ],
+  "note": "n_by_net_charge shows single-digit n for every charged group; p-values deliberately not reported (two sites, same glycans, uncorrected)"
  },
  "kr_patch": {
   "n": 44,
@@ -49,7 +54,6 @@
    -0.317
   ],
   "spearman_dock_vs_toymm": 0.327,
-  "p": 0.030271697558464115,
   "spearman_dockscore_vs_heavy_atoms": 0.21,
   "spearman_toymm_vs_heavy_atoms": -0.551,
   "mean_rank_shift_by_net_charge": {
@@ -65,6 +69,12 @@
    "-3": 3,
    "-2": 2,
    "-4": 1
-  }
+  },
+  "partial_spearman_dock_vs_toymm_given_heavy_atoms": 0.543,
+  "ci95_partial_spearman": [
+   0.214,
+   0.74
+  ],
+  "note": "n_by_net_charge shows single-digit n for every charged group; p-values deliberately not reported (two sites, same glycans, uncorrected)"
  }
 }

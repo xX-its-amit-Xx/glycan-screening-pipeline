@@ -47,7 +47,7 @@ for site in ("hinge_pocket", "kr_patch"):
     rm, pm = spearmanr(df.toy_mm_kJmol, df.heavy)
     bias[site] = dict(n=int(len(df)), engine="toy-rigid-conformer (NOT AutoDock Vina)",
                       ci95_dock_vs_toymm=boot_ci(df.score, df.toy_mm_kJmol), ci95_dockscore_vs_heavy=boot_ci(df.score, df.heavy),
-                      ci95_toymm_vs_heavy=boot_ci(df.toy_mm_kJmol, df.heavy), spearman_dock_vs_toymm=round(float(rho), 3), p=float(p), spearman_dockscore_vs_heavy_atoms=round(float(rs), 3),
+                      ci95_toymm_vs_heavy=boot_ci(df.toy_mm_kJmol, df.heavy), spearman_dock_vs_toymm=round(float(rho), 3), spearman_dockscore_vs_heavy_atoms=round(float(rs), 3),
                       spearman_toymm_vs_heavy_atoms=round(float(rm), 3), mean_rank_shift_by_net_charge=df.groupby("net_charge").rank_shift.mean().round(2).to_dict(),
                       n_by_net_charge=df.net_charge.value_counts().to_dict())
     rows.append(df.drop(columns=["pose"]))
@@ -56,3 +56,4 @@ allr = pd.concat(rows); allr["engine"] = dock.ENGINE
 allr.to_csv(RESULTS / "rescoring.csv", index=False)
 json.dump(bias, open(RESULTS / "size_bias.json", "w"), indent=1)
 print(json.dumps(bias, indent=1))
+import subprocess; subprocess.run([sys.executable, str(Path(__file__).with_name("bias_extras.py"))], check=True)  # drop p, add partial correlation

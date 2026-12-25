@@ -154,3 +154,15 @@ def test_every_published_result_row_is_a_shipped_glycan():
             assert set(pd.read_csv(f).lib_id) <= lib, name
             assert "engine" in pd.read_csv(f).columns, name
     assert not any(l.startswith("GLYTOUCAN") for l in lib)
+
+
+def test_withdrawn_phrases_absent_everywhere():
+    """The mirror control is inconclusive; the withdrawn over-readings must not reappear in any shipped text."""
+    banned = ["does not reliably tell", "is not seeing chirality", "what a score blind to handedness would give"]
+    for rel in ("README.md", "docs/FINDINGS.md", "docs/SETTINGS.md", "dashboard/index.html", "dashboard/content.py", "dashboard/terms.py", "settings/recommended_settings.csv"):
+        txt = (ROOT / rel).read_text(encoding="utf8")
+        for b in banned[:3]:
+            if rel == "docs/FINDINGS.md" and b == "does not reliably tell":
+                continue                         # FINDINGS quotes the withdrawn phrase once, labelled as withdrawn
+            assert b not in txt, (rel, b)
+
