@@ -1,0 +1,14 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+*.key
+kaggle.json
+STATE.md
+PAUSED-*.md
+scratch/
+*.dcd
+*.xtc
+*.trr
+jobs/
+CRITIQUE-*.md

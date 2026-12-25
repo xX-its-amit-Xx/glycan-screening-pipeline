@@ -1,0 +1,123 @@
+{
+ "engine": {
+  "engine_used": "toy-rigid-conformer (this repo; NOT AutoDock Vina)",
+  "is_real_engine": false,
+  "installed_but_not_called": [],
+  "detected": {
+   "vina": null,
+   "smina": null,
+   "gnina": null,
+   "qvina2": null,
+   "obabel": null,
+   "python-vina": null
+  }
+ },
+ "crystal_pose_score": -2.973,
+ "crystal_pose_relaxed_score": -4.068,
+ "crystal_relaxed_shift_A": 0.9,
+ "best_docked_score": -3.617,
+ "best_rmsd": 1.72,
+ "top1_rmsd": 1.72,
+ "n_starts": 160,
+ "n_conformers": 150,
+ "box_centre": "centroid of the crystal ligand (gives the location away: easy control)",
+ "n_ligands": 1,
+ "poses": [
+  {
+   "rank": 1,
+   "score": -3.617,
+   "rmsd_to_crystal": 1.72,
+   "conformer": 25
+  },
+  {
+   "rank": 2,
+   "score": -3.52,
+   "rmsd_to_crystal": 4.66,
+   "conformer": 80
+  },
+  {
+   "rank": 3,
+   "score": -3.261,
+   "rmsd_to_crystal": 4.28,
+   "conformer": 17
+  },
+  {
+   "rank": 4,
+   "score": -3.189,
+   "rmsd_to_crystal": 3.79,
+   "conformer": 43
+  },
+  {
+   "rank": 5,
+   "score": -3.172,
+   "rmsd_to_crystal": 7.47,
+   "conformer": 90
+  },
+  {
+   "rank": 6,
+   "score": -3.116,
+   "rmsd_to_crystal": 3.37,
+   "conformer": 131
+  },
+  {
+   "rank": 7,
+   "score": -3.003,
+   "rmsd_to_crystal": 5.46,
+   "conformer": 37
+  },
+  {
+   "rank": 8,
+   "score": -2.988,
+   "rmsd_to_crystal": 8.48,
+   "conformer": 68
+  },
+  {
+   "rank": 9,
+   "score": -2.947,
+   "rmsd_to_crystal": 3.81,
+   "conformer": 143
+  }
+ ],
+ "displaced_box_4A": {
+  "top1_rmsd": 2.59,
+  "best_rmsd": 2.59,
+  "poses": [
+   {
+    "score": -4.078,
+    "rmsd_to_crystal": 2.59
+   },
+   {
+    "score": -3.473,
+    "rmsd_to_crystal": 2.63
+   },
+   {
+    "score": -3.42,
+    "rmsd_to_crystal": 8.29
+   },
+   {
+    "score": -3.195,
+    "rmsd_to_crystal": 3.42
+   },
+   {
+    "score": -3.079,
+    "rmsd_to_crystal": 8.64
+   },
+   {
+    "score": -2.986,
+    "rmsd_to_crystal": 5.94
+   },
+   {
+    "score": -2.974,
+    "rmsd_to_crystal": 3.09
+   },
+   {
+    "score": -2.9,
+    "rmsd_to_crystal": 7.4
+   },
+   {
+    "score": -2.857,
+    "rmsd_to_crystal": 3.17
+   }
+  ]
+ }
+}

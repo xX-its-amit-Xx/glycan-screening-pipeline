@@ -1,0 +1,25 @@
+{
+ "engine": "toy-rigid-conformer (this repo; NOT AutoDock Vina)",
+ "site": "hinge_pocket",
+ "n_glycans": 37,
+ "seeds": [
+  0,
+  101,
+  102
+ ],
+ "mean_delta": -0.057,
+ "ci95_mean_delta": [
+  -0.229,
+  0.089
+ ],
+ "sd_delta": 0.498,
+ "n_mirror_better": 19,
+ "wilcoxon_p": 0.7884,
+ "null_mean_delta_natural_vs_natural": 0.131,
+ "null_ci95": [
+  -0.12,
+  0.407
+ ],
+ "null_sd": 0.822,
+ "verdict": "INCONCLUSIVE: the 95% CI of the mean mirror-minus-natural score includes 0"
+}

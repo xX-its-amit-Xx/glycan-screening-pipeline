@@ -1,0 +1,60 @@
+{
+ "alignment": {
+  "identity": 0.557,
+  "aligned_pairs": 384,
+  "pairs_in_fit": 340,
+  "ca_rmsd": 2.09
+ },
+ "dengue_bog_centre": [
+  -12.96,
+  80.19,
+  45.88
+ ],
+ "zika_pocket_centre": [
+  2.75,
+  -55.74,
+  19.45
+ ],
+ "dengue_pocket_residues_4p5A": [
+  "THR48",
+  "ILE270",
+  "LEU277"
+ ],
+ "zika_pocket_residues_6A": [
+  "THR48",
+  "THR49",
+  "VAL50",
+  "MET53",
+  "TYR203",
+  "LEU212",
+  "ALA275",
+  "GLU276",
+  "MET277",
+  "LYS281",
+  "GLY282",
+  "ARG283",
+  "LEU284"
+ ],
+ "zika_heavy_atoms_within_6A": 51,
+ "zika_nearest_protein_atom_A": 2.46,
+ "note": "site transferred by homology; whether glycans bind Zika E here is a hypothesis, not an observation",
+ "kr_patch": {
+  "centre": [
+   -10.69,
+   -62.33,
+   17.93
+  ],
+  "residues": [
+   "ARG2",
+   "ARG138",
+   "ARG164",
+   "LYS166",
+   "LYS281",
+   "ARG283"
+  ],
+  "n_basic": 6,
+  "total_basic_on_chain": 40,
+  "nearest_protein_atom_A": 3.06,
+  "note": "data-driven electrostatic hot-spot; not claimed to be the patch described in the literature"
+ }
+}

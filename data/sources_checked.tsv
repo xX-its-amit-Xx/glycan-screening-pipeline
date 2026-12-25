@@ -1,0 +1,14 @@
+place	query	result	status
+RCSB PDB file server	5JHM	1039068 bytes; Zika virus envelope protein E, 2.0 A crystal (target)	fetched
+RCSB PDB file server	1OKE	586116 bytes; Dengue 2 envelope protein E with n-octyl-beta-D-glucoside in the hinge pocket (positive control)	fetched
+RCSB chemcomp API	22 component ids	22 returned a SMILES	fetched
+PubChem PUG REST	28 names	23 resolved; unresolved by name search: ['blood group H antigen type 2', 'heparin disaccharide', 'hyaluronic acid disaccharide', 'GM3 ganglioside oligosaccharide', 'chondroitin disaccharide delta-di-4S']	fetched
+GlyGen API	human N-linked glycans, 3-6 residues, top-scored first	scanned 16 records, 12 had a SMILES	fetched
+GlyGen API	human N-linked glycans, 7-11 residues, top-scored first	scanned 14 records, 10 had a SMILES	fetched
+GlyGen API	human O-linked glycans, 3-6 residues, top-scored first	scanned 10 records, 10 had a SMILES	fetched
+Zenodo API	q=%22glycan%20array%22&size=1	11 records returned; listed, not ingested	searched, not ingested
+Zenodo API (library)	q=%22glycan%20library%22&size=1	0 records returned; listed, not ingested	searched, not ingested
+Hugging Face dataset search	search=glycan&limit=5	1 records returned; listed, not ingested	searched, not ingested
+GitHub search	q=glycan+docking&per_page=3	4 records returned; listed, not ingested	searched, not ingested
+Consortium for Functional Glycomics (glycan array data)	robots.txt reachable; guessed resource URL returned 404	array data NOT fetched: not found by this one URL probe, and array data carry the consortium's own terms	not fetched
+GlyTouCan registry (direct)	not queried directly; accessions are read through GlyGen's API	n/a	indirect

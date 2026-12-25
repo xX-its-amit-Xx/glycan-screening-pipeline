@@ -1,0 +1,534 @@
+{
+ "redock": {
+  "engine": "toy-rigid-conformer (this repo; NOT AutoDock Vina)",
+  "top1_rmsd": 1.72,
+  "best_rmsd": 1.72,
+  "n_poses": 9,
+  "crystal_pose_score": -2.973,
+  "crystal_pose_relaxed_score": -4.068,
+  "crystal_relaxed_shift_A": 0.9,
+  "best_score": -3.617,
+  "displaced_box_top1_rmsd": 2.59
+ },
+ "rescoring": {
+  "hinge_pocket": {
+   "n": 44,
+   "engine": "toy-rigid-conformer (NOT AutoDock Vina)",
+   "ci95_dock_vs_toymm": [
+    0.592,
+    0.921
+   ],
+   "ci95_dockscore_vs_heavy": [
+    0.444,
+    0.863
+   ],
+   "ci95_toymm_vs_heavy": [
+    0.332,
+    0.834
+   ],
+   "spearman_dock_vs_toymm": 0.801,
+   "p": 6.446949701733823e-11,
+   "spearman_dockscore_vs_heavy_atoms": 0.699,
+   "spearman_toymm_vs_heavy_atoms": 0.636,
+   "mean_rank_shift_by_net_charge": {
+    "-4": 1.0,
+    "-3": -5.33,
+    "-2": -7.0,
+    "-1": -0.78,
+    "0": 1.24
+   },
+   "n_by_net_charge": {
+    "0": 29,
+    "-1": 9,
+    "-3": 3,
+    "-2": 2,
+    "-4": 1
+   }
+  },
+  "kr_patch": {
+   "n": 44,
+   "engine": "toy-rigid-conformer (NOT AutoDock Vina)",
+   "ci95_dock_vs_toymm": [
+    -0.038,
+    0.613
+   ],
+   "ci95_dockscore_vs_heavy": [
+    -0.139,
+    0.512
+   ],
+   "ci95_toymm_vs_heavy": [
+    -0.712,
+    -0.317
+   ],
+   "spearman_dock_vs_toymm": 0.327,
+   "p": 0.030271697558464115,
+   "spearman_dockscore_vs_heavy_atoms": 0.21,
+   "spearman_toymm_vs_heavy_atoms": -0.551,
+   "mean_rank_shift_by_net_charge": {
+    "-4": -1.0,
+    "-3": 1.0,
+    "-2": -2.0,
+    "-1": 8.0,
+    "0": -2.41
+   },
+   "n_by_net_charge": {
+    "0": 29,
+    "-1": 9,
+    "-3": 3,
+    "-2": 2,
+    "-4": 1
+   }
+  }
+ },
+ "engine": "toy-rigid-conformer (NOT AutoDock Vina); metadynamics panel is a 1-D teaching model",
+ "top_by_site": {
+  "hinge_pocket": {
+   "dock": [
+    {
+     "name": "2-O-sulfo-alpha-L-idopyranuronic acid",
+     "net_charge": -2,
+     "score": -3.28,
+     "toy_mm_kJmol": -106.79
+    },
+    {
+     "name": "Heparin Disaccharide Iii-S",
+     "net_charge": -3,
+     "score": -3.2,
+     "toy_mm_kJmol": -41.7
+    },
+    {
+     "name": "2-deoxy-6-O-sulfo-2-(sulfoamino)-alpha-D-glucopyranose",
+     "net_charge": -2,
+     "score": -3.06,
+     "toy_mm_kJmol": -42.94
+    },
+    {
+     "name": "N-acetyl-beta-neuraminic acid",
+     "net_charge": -1,
+     "score": -2.92,
+     "toy_mm_kJmol": -23.12
+    },
+    {
+     "name": "deamino-beta-neuraminic acid",
+     "net_charge": -1,
+     "score": -2.91,
+     "toy_mm_kJmol": -69.22
+    },
+    {
+     "name": "2-acetamido-2-deoxy-beta-D-galactopyranose",
+     "net_charge": 0,
+     "score": -2.83,
+     "toy_mm_kJmol": -58.58
+    }
+   ],
+   "mm": [
+    {
+     "name": "2-O-sulfo-alpha-L-idopyranuronic acid",
+     "net_charge": -2,
+     "score": -3.28,
+     "toy_mm_kJmol": -106.79
+    },
+    {
+     "name": "N-acetyl-alpha-neuraminic acid",
+     "net_charge": -1,
+     "score": -2.63,
+     "toy_mm_kJmol": -87.87
+    },
+    {
+     "name": "Globotriose",
+     "net_charge": 0,
+     "score": -2.18,
+     "toy_mm_kJmol": -85.16
+    },
+    {
+     "name": "beta-D-glucopyranuronic acid",
+     "net_charge": -1,
+     "score": -2.81,
+     "toy_mm_kJmol": -78.64
+    },
+    {
+     "name": "Trehalose",
+     "net_charge": 0,
+     "score": -2.76,
+     "toy_mm_kJmol": -75.23
+    },
+    {
+     "name": "deamino-beta-neuraminic acid",
+     "net_charge": -1,
+     "score": -2.91,
+     "toy_mm_kJmol": -69.22
+    }
+   ]
+  },
+  "kr_patch": {
+   "dock": [
+    {
+     "name": "Heparin Disaccharide I-S",
+     "net_charge": -4,
+     "score": -3.35,
+     "toy_mm_kJmol": -159.2
+    },
+    {
+     "name": "Dermatan sulfate disaccharide",
+     "net_charge": -3,
+     "score": -3.27,
+     "toy_mm_kJmol": -138.56
+    },
+    {
+     "name": "N-Acetyllactosamine",
+     "net_charge": 0,
+     "score": -3.2,
+     "toy_mm_kJmol": -88.18
+    },
+    {
+     "name": "Heparin Disaccharide Iii-S",
+     "net_charge": -3,
+     "score": -3.14,
+     "toy_mm_kJmol": -180.45
+    },
+    {
+     "name": "2-O-sulfo-alpha-L-idopyranuronic acid",
+     "net_charge": -2,
+     "score": -3.11,
+     "toy_mm_kJmol": -98.21
+    },
+    {
+     "name": "2-deoxy-6-O-sulfo-2-(sulfoamino)-alpha-D-glucopyranose",
+     "net_charge": -2,
+     "score": -3.08,
+     "toy_mm_kJmol": -134.28
+    }
+   ],
+   "mm": [
+    {
+     "name": "Heparin Disaccharide Iii-S",
+     "net_charge": -3,
+     "score": -3.14,
+     "toy_mm_kJmol": -180.45
+    },
+    {
+     "name": "Heparin Disaccharide I-S",
+     "net_charge": -4,
+     "score": -3.35,
+     "toy_mm_kJmol": -159.2
+    },
+    {
+     "name": "Sialyl Lewis A",
+     "net_charge": -1,
+     "score": -2.7,
+     "toy_mm_kJmol": -143.08
+    },
+    {
+     "name": "Dermatan sulfate disaccharide",
+     "net_charge": -3,
+     "score": -3.27,
+     "toy_mm_kJmol": -138.56
+    },
+    {
+     "name": "2-deoxy-6-O-sulfo-2-(sulfoamino)-alpha-D-glucopyranose",
+     "net_charge": -2,
+     "score": -3.08,
+     "toy_mm_kJmol": -134.28
+    },
+    {
+     "name": "Chondroitin sulfate disaccharide",
+     "net_charge": -3,
+     "score": -3.04,
+     "toy_mm_kJmol": -133.79
+    }
+   ]
+  }
+ },
+ "metad": {
+  "crossings_unbiased": 0,
+  "crossings_wt": 8,
+  "fes_max_abs_err_kT": 1.6706545206818433
+ },
+ "mirror_control": {
+  "engine": "toy-rigid-conformer (this repo; NOT AutoDock Vina)",
+  "site": "hinge_pocket",
+  "n_glycans": 37,
+  "seeds": [
+   0,
+   101,
+   102
+  ],
+  "mean_delta": -0.057,
+  "ci95_mean_delta": [
+   -0.229,
+   0.089
+  ],
+  "sd_delta": 0.498,
+  "n_mirror_better": 19,
+  "wilcoxon_p": 0.7884,
+  "null_mean_delta_natural_vs_natural": 0.131,
+  "null_ci95": [
+   -0.12,
+   0.407
+  ],
+  "null_sd": 0.822,
+  "verdict": "INCONCLUSIVE: the 95% CI of the mean mirror-minus-natural score includes 0"
+ },
+ "seed_repeat": {
+  "engine": "toy-rigid-conformer (this repo; NOT AutoDock Vina)",
+  "n": 20,
+  "seeds": [
+   0,
+   101,
+   102,
+   103,
+   104
+  ],
+  "mean_pairwise_spearman": 0.792,
+  "ci95_mean_pairwise_spearman": [
+   0.612,
+   0.868
+  ],
+  "mean_per_glycan_score_sd": 0.349,
+  "max_per_glycan_score_sd": 1.189,
+  "mean_range_across_seeds": 0.853,
+  "n_positive_scores": 3,
+  "n_scores": 100,
+  "score_range": [
+   -3.116,
+   0.99
+  ],
+  "best_glycan_index_per_seed": [
+   0,
+   8,
+   18,
+   3,
+   18
+  ],
+  "lib_ids": [
+   "CCD:SGN",
+   "PUBCHEM:16216990",
+   "CCD:SLB",
+   "CCD:RAM",
+   "PUBCHEM:5988",
+   "CCD:BOG",
+   "CCD:MAN",
+   "PUBCHEM:49852448",
+   "PUBCHEM:439271",
+   "PUBCHEM:6134",
+   "PUBCHEM:54177368",
+   "CCD:GLA",
+   "PUBCHEM:170484",
+   "PUBCHEM:3035680",
+   "PUBCHEM:53477858",
+   "PUBCHEM:194232",
+   "CCD:KDN",
+   "CCD:BMA",
+   "CCD:NAG",
+   "PUBCHEM:146037099"
+  ],
+  "scores": [
+   [
+    -3.057,
+    -3.099,
+    -2.868,
+    -2.846,
+    -2.86
+   ],
+   [
+    -1.925,
+    -2.463,
+    -2.521,
+    -2.084,
+    -2.199
+   ],
+   [
+    -2.919,
+    -2.513,
+    -2.514,
+    -2.542,
+    -2.665
+   ],
+   [
+    -2.462,
+    -2.669,
+    -2.64,
+    -2.848,
+    -2.986
+   ],
+   [
+    -2.344,
+    -2.304,
+    -2.565,
+    -2.622,
+    -2.716
+   ],
+   [
+    -2.104,
+    -2.244,
+    -2.166,
+    -2.173,
+    -2.057
+   ],
+   [
+    -2.469,
+    -2.803,
+    -2.674,
+    -2.69,
+    -2.618
+   ],
+   [
+    -0.209,
+    -1.342,
+    -1.863,
+    -2.442,
+    -0.715
+   ],
+   [
+    -2.55,
+    -3.116,
+    -2.532,
+    -2.156,
+    -2.754
+   ],
+   [
+    -2.402,
+    -2.678,
+    -2.216,
+    -2.571,
+    -2.623
+   ],
+   [
+    -1.745,
+    -1.646,
+    -2.126,
+    -1.474,
+    -1.161
+   ],
+   [
+    -2.591,
+    -2.876,
+    -2.477,
+    -2.53,
+    -2.508
+   ],
+   [
+    -2.024,
+    -2.16,
+    -1.789,
+    -0.386,
+    -1.586
+   ],
+   [
+    -0.655,
+    -0.432,
+    -1.321,
+    -2.287,
+    -0.909
+   ],
+   [
+    -1.659,
+    0.99,
+    0.988,
+    0.263,
+    -0.955
+   ],
+   [
+    -2.179,
+    -1.454,
+    -1.524,
+    -1.42,
+    -1.787
+   ],
+   [
+    -2.91,
+    -2.77,
+    -2.82,
+    -2.779,
+    -2.897
+   ],
+   [
+    -2.659,
+    -2.667,
+    -2.734,
+    -2.484,
+    -2.741
+   ],
+   [
+    -2.761,
+    -2.681,
+    -2.916,
+    -2.634,
+    -2.991
+   ],
+   [
+    -0.859,
+    -2.197,
+    -1.8,
+    -0.651,
+    -1.352
+   ]
+  ]
+ },
+ "cofactor": {
+  "engine": "toy-rigid-conformer (NOT AutoDock Vina)",
+  "spearman": 0.9019933554817275,
+  "n": 43,
+  "competitor": "CCD:IDS"
+ },
+ "sites": {
+  "alignment": {
+   "identity": 0.557,
+   "aligned_pairs": 384,
+   "pairs_in_fit": 340,
+   "ca_rmsd": 2.09
+  },
+  "dengue_bog_centre": [
+   -12.96,
+   80.19,
+   45.88
+  ],
+  "zika_pocket_centre": [
+   2.75,
+   -55.74,
+   19.45
+  ],
+  "dengue_pocket_residues_4p5A": [
+   "THR48",
+   "ILE270",
+   "LEU277"
+  ],
+  "zika_pocket_residues_6A": [
+   "THR48",
+   "THR49",
+   "VAL50",
+   "MET53",
+   "TYR203",
+   "LEU212",
+   "ALA275",
+   "GLU276",
+   "MET277",
+   "LYS281",
+   "GLY282",
+   "ARG283",
+   "LEU284"
+  ],
+  "zika_heavy_atoms_within_6A": 51,
+  "zika_nearest_protein_atom_A": 2.46,
+  "note": "site transferred by homology; whether glycans bind Zika E here is a hypothesis, not an observation",
+  "kr_patch": {
+   "centre": [
+    -10.69,
+    -62.33,
+    17.93
+   ],
+   "residues": [
+    "ARG2",
+    "ARG138",
+    "ARG164",
+    "LYS166",
+    "LYS281",
+    "ARG283"
+   ],
+   "n_basic": 6,
+   "total_basic_on_chain": 40,
+   "nearest_protein_atom_A": 3.06,
+   "note": "data-driven electrostatic hot-spot; not claimed to be the patch described in the literature"
+  }
+ }
+}

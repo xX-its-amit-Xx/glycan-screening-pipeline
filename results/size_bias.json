@@ -1,0 +1,70 @@
+{
+ "hinge_pocket": {
+  "n": 44,
+  "engine": "toy-rigid-conformer (NOT AutoDock Vina)",
+  "ci95_dock_vs_toymm": [
+   0.592,
+   0.921
+  ],
+  "ci95_dockscore_vs_heavy": [
+   0.444,
+   0.863
+  ],
+  "ci95_toymm_vs_heavy": [
+   0.332,
+   0.834
+  ],
+  "spearman_dock_vs_toymm": 0.801,
+  "p": 6.446949701733823e-11,
+  "spearman_dockscore_vs_heavy_atoms": 0.699,
+  "spearman_toymm_vs_heavy_atoms": 0.636,
+  "mean_rank_shift_by_net_charge": {
+   "-4": 1.0,
+   "-3": -5.33,
+   "-2": -7.0,
+   "-1": -0.78,
+   "0": 1.24
+  },
+  "n_by_net_charge": {
+   "0": 29,
+   "-1": 9,
+   "-3": 3,
+   "-2": 2,
+   "-4": 1
+  }
+ },
+ "kr_patch": {
+  "n": 44,
+  "engine": "toy-rigid-conformer (NOT AutoDock Vina)",
+  "ci95_dock_vs_toymm": [
+   -0.038,
+   0.613
+  ],
+  "ci95_dockscore_vs_heavy": [
+   -0.139,
+   0.512
+  ],
+  "ci95_toymm_vs_heavy": [
+   -0.712,
+   -0.317
+  ],
+  "spearman_dock_vs_toymm": 0.327,
+  "p": 0.030271697558464115,
+  "spearman_dockscore_vs_heavy_atoms": 0.21,
+  "spearman_toymm_vs_heavy_atoms": -0.551,
+  "mean_rank_shift_by_net_charge": {
+   "-4": -1.0,
+   "-3": 1.0,
+   "-2": -2.0,
+   "-1": 8.0,
+   "0": -2.41
+  },
+  "n_by_net_charge": {
+   "0": 29,
+   "-1": 9,
+   "-3": 3,
+   "-2": 2,
+   "-4": 1
+  }
+ }
+}
